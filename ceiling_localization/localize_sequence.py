@@ -184,7 +184,6 @@ def main() -> None:
     )
     seq_rows_all = read_csv_rows(sequence_meta_csv)
     grouped = group_sequence_rows(seq_rows_all)
-    key = (args.building, args.corridor, args.sequence_id, "")
     matched_rows: List[Dict] = []
     for (b, c, sid, _stype), rows in grouped.items():
         if b == args.building and c == args.corridor and sid == args.sequence_id:
