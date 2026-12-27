@@ -12,8 +12,10 @@ from models import SuperGlue
 try:
     from lightglue import LightGlue
     LIGHTGLUE_AVAILABLE = True
-except Exception:
+    LIGHTGLUE_ERROR = None
+except Exception as exc:
     LIGHTGLUE_AVAILABLE = False
+    LIGHTGLUE_ERROR = exc
 
 
 class BaseMatcher:
@@ -144,7 +146,7 @@ class SuperGlueMatcher(BaseMatcher):
 class LightGlueMatcher(BaseMatcher):
     def __init__(self, features: str, device: str = "cpu", ransac_thresh: float = 5.0) -> None:
         if not LIGHTGLUE_AVAILABLE:
-            raise ImportError("lightglue is required for LightGlue matcher.")
+            raise ImportError("lightglue is required for LightGlue matcher.") from LIGHTGLUE_ERROR
         if device == "cuda" and not torch.cuda.is_available():
             print("CUDA not available, fallback to CPU.")
             device = "cpu"
@@ -301,7 +303,7 @@ def create_matcher(
             if extractor in {"disk", "aliked"}:
                 print("[WARN] LightGlue not available, fallback to SuperGlue for disk/aliked.")
                 return SuperGlueMatcher(device=device, ransac_thresh=ransac_thresh)
-            raise ImportError("lightglue is required for LightGlue matcher.")
+            raise ImportError("lightglue is required for LightGlue matcher.") from LIGHTGLUE_ERROR
         if extractor not in {"superpoint", "disk", "aliked"}:
             raise ValueError(f"LightGlue does not support extractor: {extractor}")
         return LightGlueMatcher(features=extractor, device=device, ransac_thresh=ransac_thresh)

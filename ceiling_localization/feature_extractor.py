@@ -13,8 +13,10 @@ from utils import image_to_tensor, l2_normalize
 try:
     from lightglue import ALIKED, DISK
     LIGHTGLUE_AVAILABLE = True
-except Exception:
+    LIGHTGLUE_ERROR = None
+except Exception as exc:
     LIGHTGLUE_AVAILABLE = False
+    LIGHTGLUE_ERROR = exc
 
 
 
@@ -137,7 +139,7 @@ class DiskExtractor(BaseExtractor):
 
     def __init__(self, device: str = "cpu", max_num_keypoints: int = 1024) -> None:
         if not LIGHTGLUE_AVAILABLE:
-            raise ImportError("lightglue is required for DISK extractor.")
+            raise ImportError("lightglue is required for DISK extractor.") from LIGHTGLUE_ERROR
         if device == "cuda" and not torch.cuda.is_available():
             print("CUDA not available, fallback to CPU.")
             device = "cpu"
@@ -172,7 +174,7 @@ class AlikedExtractor(BaseExtractor):
 
     def __init__(self, device: str = "cpu", max_num_keypoints: int = 1024) -> None:
         if not LIGHTGLUE_AVAILABLE:
-            raise ImportError("lightglue is required for ALIKED extractor.")
+            raise ImportError("lightglue is required for ALIKED extractor.") from LIGHTGLUE_ERROR
         if device == "cuda" and not torch.cuda.is_available():
             print("CUDA not available, fallback to CPU.")
             device = "cpu"
