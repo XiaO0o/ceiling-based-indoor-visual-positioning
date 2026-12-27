@@ -1,6 +1,7 @@
 """Generate the figures and LaTeX tables from the evaluation CSVs."""
 from __future__ import annotations
 
+import argparse
 import csv
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -13,8 +14,14 @@ import matplotlib.ticker as mticker
 from matplotlib.patches import Rectangle
 import numpy as np
 
-BASE = Path("results")
-DATA = Path("data/preprocessed")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--results_root", type=Path, required=True,
+                    help="Folder with standard_single_frame, cross_device and height_variation (each also with _qahf), seq5_qahf and pf_qahf")
+parser.add_argument("--data_root", type=Path, required=True, help="Preprocessed dataset root")
+args = parser.parse_args()
+
+BASE = args.results_root
+DATA = args.data_root
 OUT = BASE / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
