@@ -39,7 +39,7 @@ def localize(
     method: str = "nearest",
     device: str = "cpu",
     extractor_name: str = "superpoint",
-    matcher_name: str = "superglue",
+    matcher_name: str = "lightglue",
 ) -> Dict:
     if not feature_root.exists():
         raise FileNotFoundError(
@@ -142,8 +142,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--matcher",
-        default="superglue",
-        choices=["superglue", "lightglue", "classic", "bf"],
+        default="lightglue",
+        choices=["lightglue", "classic", "bf"],
         help="Matcher type",
     )
     return parser.parse_args()

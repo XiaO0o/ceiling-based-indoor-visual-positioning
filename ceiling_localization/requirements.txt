@@ -2,8 +2,6 @@ numpy>=1.24.0,<2.0
 opencv-contrib-python>=4.8.1
 torch>=2.0.0
 tqdm>=4.66.0
-huggingface_hub>=0.22.0
-safetensors>=0.4.0
 matplotlib>=3.7
 
 # The versions of April 2026, when the results were made. kornia 0.9 can no longer load the weights of DISK.

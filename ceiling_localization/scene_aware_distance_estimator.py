@@ -130,7 +130,7 @@ def estimate_distance(
 
         conf_vals_scene = np.array([float(c.get("avg_conf", 0.0)) for c in scene_candidates], dtype=np.float32)
         conf_scale = float(conf_vals_scene.max()) if conf_vals_scene.size > 0 else 0.0
-        # Classic matcher confidence is on a much smaller scale than LightGlue/SuperGlue.
+        # Classic matcher confidence is on a much smaller scale than LightGlue.
         use_abs_conf_gate = conf_scale >= 0.1
 
         filtered = [
