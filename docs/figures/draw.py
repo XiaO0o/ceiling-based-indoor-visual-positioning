@@ -1,4 +1,4 @@
-"""Draw the figures of the README from data/ and photos/.
+"""Draw the figures of the README and of docs/how-it-works.md from data/ and photos/.
 
     python3 docs/figures/draw.py        writes docs/figures/*.svg, needs matplotlib
 """
