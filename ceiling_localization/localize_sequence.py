@@ -61,6 +61,8 @@ def _run_one_sequence(
     if not frames:
         raise RuntimeError(f"No frames resolved for {building}/{corridor}/{sequence_id}")
 
+    from localization_engine import SingleFrameLocalizer  # pylint: disable=import-outside-toplevel
+
     engine = SingleFrameLocalizer(
         data_root=data_root,
         feature_root=feature_root_base / combo.extractor,

@@ -67,6 +67,8 @@ def _eval_combo(
     method: str,
     device: str,
 ) -> List[Dict]:
+    from localization_engine import SingleFrameLocalizer  # pylint: disable=import-outside-toplevel
+
     engine = SingleFrameLocalizer(
         data_root=data_root,
         feature_root=base_feature_root / combo.extractor,
