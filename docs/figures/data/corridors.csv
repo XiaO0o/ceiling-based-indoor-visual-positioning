@@ -1,0 +1,6 @@
+method,corridor_1,corridor_2,corridor_3,corridor_4,corridor_5,corridor_6
+SuperPoint + LightGlue,3.53,0.38,0.39,3.49,1.37,2.86
+ALIKED + LightGlue,0.43,1.31,0.40,6.31,3.10,2.03
+DISK + LightGlue,0.79,1.79,5.01,4.37,3.83,1.27
+ORB,1.38,2.35,2.96,3.80,3.28,4.61
+QAHF,0.41,0.36,0.39,3.86,1.19,1.52

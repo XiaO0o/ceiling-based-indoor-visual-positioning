@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Photos, features and results
+/ceiling_localization/data/
+/ceiling_localization/features/
+/ceiling_localization/results/
+*.npz
